@@ -1,0 +1,50 @@
+### Создание MacBook
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{
+  "name": "MacBook Pro",
+  "description": "Apple laptop",
+  "price": 180000.00,
+  "stockQuantity": 5
+}
+
+### Создание PlayStation
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{
+  "name": "Sony PlayStation 5",
+  "description": "Gaming console",
+  "price": 65000.00,
+  "stockQuantity": 8
+}
+
+### Проверка невалидных данных
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{
+  "name": "Test order",
+  "description": "Test",
+  "price": -1000.00,
+  "stockQuantity": 10
+}
+
+
+###
+POST http://localhost:8080/api/v1/products
+Content-Type: application/json
+
+{
+  "name": "iPhone 17",
+  "description": "Apple smartphone updated",
+  "price": 80000.00,
+  "stockQuantity": 15
+}
+
+### Удаление товара
+DELETE http://localhost:8080/api/v1/products/6
+
+###
+GET http://localhost:8080/api/v1/products?page=0&size=5
