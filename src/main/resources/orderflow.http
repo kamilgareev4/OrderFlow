@@ -1,5 +1,42 @@
+### OrderFlow HTTP requests
+
+@baseUrl = http://localhost:8080
+@username = jwt_admin_test
+@password = TestPassword123
+
+### Регистрация пользователя
+# Выполняй этот запрос только один раз для нового username.
+# Повторная регистрация существующего username вернёт конфликт (409).
+# Новому пользователю обычно назначается USER; для операций с товарами нужна роль ADMIN.
+POST {{baseUrl}}/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "username": "{{username}}",
+  "password": "{{password}}"
+}
+
+### Авторизация пользователя
+# После успешного ответа accessToken автоматически сохранится в authToken.
+POST {{baseUrl}}/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "username": "{{username}}",
+  "password": "{{password}}"
+}
+> {%
+    client.global.set("authToken", response.body.accessToken);
+%}
+
+### Проверка текущего пользователя
+GET {{baseUrl}}/api/v1/auth/me
+Authorization: Bearer {{authToken}}
+
 ### Создание MacBook
-POST http://localhost:8080/api/v1/products
+# Требуется роль ADMIN.
+POST {{baseUrl}}/api/v1/products
+Authorization: Bearer {{authToken}}
 Content-Type: application/json
 
 {
@@ -10,7 +47,9 @@ Content-Type: application/json
 }
 
 ### Создание PlayStation
-POST http://localhost:8080/api/v1/products
+# Требуется роль ADMIN.
+POST {{baseUrl}}/api/v1/products
+Authorization: Bearer {{authToken}}
 Content-Type: application/json
 
 {
@@ -21,7 +60,9 @@ Content-Type: application/json
 }
 
 ### Проверка невалидных данных
-POST http://localhost:8080/api/v1/products
+# Ожидаемый результат: HTTP 400 из-за отрицательной цены.
+POST {{baseUrl}}/api/v1/products
+Authorization: Bearer {{authToken}}
 Content-Type: application/json
 
 {
@@ -31,9 +72,10 @@ Content-Type: application/json
   "stockQuantity": 10
 }
 
-
-###
-POST http://localhost:8080/api/v1/products
+### Создание iPhone
+# Требуется роль ADMIN.
+POST {{baseUrl}}/api/v1/products
+Authorization: Bearer {{authToken}}
 Content-Type: application/json
 
 {
@@ -43,32 +85,15 @@ Content-Type: application/json
   "stockQuantity": 15
 }
 
-### Удаление товара
-DELETE http://localhost:8080/api/v1/products/6
+### Удаление товара с ID 6
+# Требуется роль ADMIN. Проверь ID перед выполнением.
+DELETE {{baseUrl}}/api/v1/products/6
+Authorization: Bearer {{authToken}}
 
-
-### Регистрация пользователя
-POST http://localhost:8080/api/v1/auth/register
-Content-Type: application/json
-
-{
-  "username": "jwt_admin_test",
-  "password": "TestPassword123"
-}
-
-
-### Авторизация пользователя
-POST http://localhost:8080/api/v1/auth/login
-Content-Type: application/json
-
-{
-  "username": "jwt_admin_test",
-  "password": "TestPassword123"
-}
-
-###
-POST http://localhost:8080/api/v1/products
-Authorization: Bearer eyJraWQiOiJ1MGJiRVRkbmxQbW5wX29JSE5IaEtrZC1JM1BjQjVKS3FxVXJ5X2gxSDhZIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJvcmRlcmZsb3ciLCJzdWIiOiJqd3RfYWRtaW5fdGVzdCIsImV4cCI6MTc5NjAzMTg1NywiaWF0IjoxNzk2MDMwOTU3LCJyb2xlcyI6WyJST0xFX0FETUlOIl19.91GYhbhA82kd4fPL41XMEaDRoVjUz_04vLAsz7dN808
+### Создание тестового товара для проверки JWT-авторизации
+# Требуется роль ADMIN.
+POST {{baseUrl}}/api/v1/products
+Authorization: Bearer {{authToken}}
 Content-Type: application/json
 
 {
@@ -77,10 +102,3 @@ Content-Type: application/json
   "price": 100.00,
   "stockQuantity": 10
 }
-
-
-###
-GET http://localhost:8080/api/v1/auth/me
-Authorization: Bearer eyJraWQiOiJ1MGJiRVRkbmxQbW5wX29JSE5IaEtrZC1JM1BjQjVKS3FxVXJ5X2gxSDhZIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJvcmRlcmZsb3ciLCJzdWIiOiJqd3RfYWRtaW5fdGVzdCIsImV4cCI6MTc5NjAzMTcxMCwiaWF0IjoxNzk2MDMwODEwLCJyb2xlcyI6WyJST0xFX0FETUlOIl19.AOcFbuvM9n3rn-ZC4KTOGzZ0aWmq1_7dWhJXM9rpCwE
-
-
