@@ -46,5 +46,41 @@ Content-Type: application/json
 ### Удаление товара
 DELETE http://localhost:8080/api/v1/products/6
 
+
+### Регистрация пользователя
+POST http://localhost:8080/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "username": "jwt_admin_test",
+  "password": "TestPassword123"
+}
+
+
+### Авторизация пользователя
+POST http://localhost:8080/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "username": "jwt_admin_test",
+  "password": "TestPassword123"
+}
+
 ###
-GET http://localhost:8080/api/v1/products?page=0&size=5
+POST http://localhost:8080/api/v1/products
+Authorization: Bearer eyJraWQiOiJ1MGJiRVRkbmxQbW5wX29JSE5IaEtrZC1JM1BjQjVKS3FxVXJ5X2gxSDhZIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJvcmRlcmZsb3ciLCJzdWIiOiJqd3RfYWRtaW5fdGVzdCIsImV4cCI6MTc5NjAzMTg1NywiaWF0IjoxNzk2MDMwOTU3LCJyb2xlcyI6WyJST0xFX0FETUlOIl19.91GYhbhA82kd4fPL41XMEaDRoVjUz_04vLAsz7dN808
+Content-Type: application/json
+
+{
+  "name": "JWT Test Product",
+  "description": "Authorization test",
+  "price": 100.00,
+  "stockQuantity": 10
+}
+
+
+###
+GET http://localhost:8080/api/v1/auth/me
+Authorization: Bearer eyJraWQiOiJ1MGJiRVRkbmxQbW5wX29JSE5IaEtrZC1JM1BjQjVKS3FxVXJ5X2gxSDhZIiwiYWxnIjoiSFMyNTYifQ.eyJpc3MiOiJvcmRlcmZsb3ciLCJzdWIiOiJqd3RfYWRtaW5fdGVzdCIsImV4cCI6MTc5NjAzMTcxMCwiaWF0IjoxNzk2MDMwODEwLCJyb2xlcyI6WyJST0xFX0FETUlOIl19.AOcFbuvM9n3rn-ZC4KTOGzZ0aWmq1_7dWhJXM9rpCwE
+
+
